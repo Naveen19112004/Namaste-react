@@ -1,0 +1,34 @@
+{
+  "name": "nameste-react",
+  "version": "1.0.0",
+  "description": "Nameste react",
+  "scripts": {
+    "test": "naveen"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Naveen19112004/Namaste-react.git"
+  },
+  "keywords": [
+    "naveen"
+  ],
+  "author": "NK",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Naveen19112004/Namaste-react/issues"
+  },
+  "homepage": "https://github.com/Naveen19112004/Namaste-react#readme",
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "overrides": {
+    "@lezer/lr": "1.4.13"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "browserslist":[
+    "last 2 versions"
+  ]
+}
