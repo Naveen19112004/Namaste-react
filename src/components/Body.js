@@ -1,10 +1,22 @@
 import RestaurantCard from './RestaurantCard';
 import restaurantList from '../utils/mockData';
-import {useState} from "react";
+import {useState,useEffect} from "react";
 
 const Body = () => {
-    //by default we have sent the restaurantList
     const [ListOfRestaurants, setListOfRestaurants]= useState(restaurantList);
+    useEffect(()=>{
+        fetchData();
+    },[]);
+    //fetch will return a promise
+    //So tohandle the promise , we can use the .then , resolve , catch,but also we can sue the latest approach async await , mcuh satndat
+    const fetchData=async()=>{
+        const data=await fetch("swiigy api");
+        //So we get the eroor by the cors policy 
+        //check below to bypass it
+        const json=data.json();
+        console.log(json);
+        setListOfRestaurants(json.Data.cards[2]);
+    }
     return (
         <div className="body">
             <div className="filter">
@@ -30,35 +42,42 @@ const Body = () => {
 };
 
 export default Body;
+//hook 
+//it is nothing , it is normal js fn 
 
-//react is good at the dom manipulation ,default it is having those all 15 cards , wand when on updation , react rerenders the component without reloading the page 
-//const [ListOfRestaurants, setListOfRestaurants]= useState(restaurantList); to set the default we assign like this 
+//Monolith 
+//we will have everything in one project like apis,ui,db, sms,
+//microservices
+//different services for the different work., all these services combined to form one big service 
+//there are different connections in these services, i.e they talk to each other 
 
+//microservices can use different diff tech stack for every microservice like one service can be react , one can be view , 
 
-//how react is doing this actually?(when we changed that variable , react automatically refreshes that component)
- 
+//this video is 
+//how react is going to commminucate with the other services this is the thing we are going to learnn in this lesseon
+
+//Approach 1  .as soon as the page loads , we make the api call and then we render to the ui 
+//Approach 2 .as soon as the page loads, we will render it , now we will make an api call ->we will quickly populate our new data ->and rerender again
+
+//In react we will always use 2nd appraoch in react 
+//this is the better appraoch and this is the better ux
 //how?
-//react uses something known as (recogsilation algorithm )this new algoritm came in react 16
-//which is also known as (react fibre) 
-//example:
-//we ahve the dom (restaurant-container ) which has 7 restaurants cards
-//Now my ui changes from 7 to 3 filtered cards
-//what react does?
-//So when intially have 7 cards , react creates the virtual dom of it 
-//what is virtual dom?
-//Virtual dom is representation of the actual dom
-//e.g <div><div/> which is actually object (all the jsx in any componenet is the virtual dom=>which is object (actually that jsx returns the object right ))
+//because in first approach we actually wait for the api response for 5000ms and then we suddenly see the response ,which is poor ux experience 
+//in 2nd appraoch when we render first , we can atleast see the skeleton first an dslowly the website loads , the jitternesss is leess in this appraoch 
+//we are redering twice ,that does not matter,because react has the one of the best rendering mechanism ,So 2 rendering is doesnot even matter
 
-//diff algoruthm 
-//it finds out the difference between the updated virtual dom and the previous virtual dom and then actually updates the dom
-//react finds out the diifference between the objects and then updates actual dom
+//useEffect
+//it is  fn , so call it , like , useEffect(), then we have 2 arguments ,useEffet(1,2)
+//1->callback fn ->and this callback fn is called , after your component remders, if we want to do somthing ,,after rendering the component the we must use this 
+//2->dependency array
 
-//why react is fast ?
-//beacuse it does efficient dom manupliation(how?) because it has  a virtual dom
-//it finds out the diffrerence and updates the ui 
-//[ListOfRestaurants, setListOfRestaurants] second one is written because , there has to be some trigger to update the or check the diffrernce and then update the dom
-//so whenever second function triggers , it start using the diff algoritm (reconsilation) and updates the dom
+//useEffect is useful to implement the second appraoch 
 
-// that is actually a array destructing
-// const arr=useState();
-//const [ListOfRestaurants, setListOfRestaurants]=arr;->actua;;a array destructing 
+
+//Cors policy ->calling swiggy.com form the local host blocked by the cors policy 
+//our browser is not allowing us to call the swigyy api form the localhost (i.e. one origin to the another origin)
+//if there is a origin mismatch , browser blocks that api call that is a cors policy 
+
+//we can bypass this cors 
+//what we can do ?
+//install cors extension that allow us to bypass the cors (install it in the chrome )
