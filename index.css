@@ -69,3 +69,6 @@
     background-color:grey;
 
 }
+.filter{
+    display:flex;
+}

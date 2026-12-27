@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom/client';
 import Header from './components/Header.js'
 import Body from './components/Body.js';
-import RestaurantCard from './components/RestaurantCard.js';
 // Restaurant data: each object supplies the props shown by RestaurantCard.
 
 const AppLayout = () => {

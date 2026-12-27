@@ -1,42 +1,42 @@
 import RestaurantCard from './RestaurantCard';
-import { useState, useEffect } from 'react';
-import Shimmer from './Shimmer';
+import { useState } from 'react';
+import restaurantList from '../utils/mockData';
 
 const Body = () => {
-    const [ListOfRestaurants, setListOfRestaurants] = useState([]);
+    // restaurantList keeps the full data; filteredList is what we show in the UI.
+    const [filteredList, setfilteredList] = useState(restaurantList);
+    const [searchText, setsearchText] = useState('');
 
-    useEffect(() => {
-        fetchData();
-    }, []);
-
-    const fetchData = async () => {
-        const data = await fetch(
-            'https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.9716&lng=77.5946&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING'
-        );
-        const json = await data.json();
-        console.log(json);
-
-        const restaurantCard = json?.data?.cards?.find(
-            (card) => card?.card?.card?.gridElements?.infoWithStyle?.restaurants
-        );
-        setListOfRestaurants(
-            restaurantCard?.card?.card?.gridElements?.infoWithStyle?.restaurants ?? []
-        );
-    };
-
-    //if taking time , that gap filled with this
-    return ListOfRestaurants.length === 0 ? (
-        <Shimmer />
-    ) : (
+    return (
         <div className="body">
             <div className="filter">
+                <div className="Search">
+                    <input
+                        type="text"
+                        className="search-box"
+                        value={searchText}
+                        onChange={(event) => setsearchText(event.target.value)}
+                        placeholder="Search restaurants"
+                    />
+                    <button
+                        onClick={() => {
+                            // Search the full list so another search can show hidden restaurants again.
+                            const filteredRestaurant = restaurantList.filter((res) =>
+                                res.name.toLowerCase().includes(searchText.toLowerCase())
+                            );
+                            setfilteredList(filteredRestaurant);
+                        }}
+                    >
+                        Search
+                    </button>
+                </div>
                 <button
                     className="filter-btn"
                     onClick={() => {
-                        const filteredList = ListOfRestaurants.filter(
-                            (restaurant) => Number(restaurant.info.avgRating) > 4.3
+                        const topRatedRestaurants = restaurantList.filter(
+                            (restaurant) => restaurant.rating > 4.3
                         );
-                        setListOfRestaurants(filteredList);
+                        setfilteredList(topRatedRestaurants);
                     }}
                 >
                     Top-rated restaurants
@@ -44,10 +44,10 @@ const Body = () => {
             </div>
 
             <div className="res-container">
-                {ListOfRestaurants.map((restaurant) => (
+                {filteredList.map((restaurant) => (
                     <RestaurantCard
-                        key={restaurant.info.id}
-                        restaurant={restaurant.info}
+                        key={restaurant.id}
+                        restaurant={restaurant}
                     />
                 ))}
             </div>
