@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Nameste react",
   "scripts": {
-    "start":"parcel index.html",
-    "build":"parcel build index.html",
+    "start": "parcel index.html",
+    "build": "parcel build index.html",
     "test": "naveen"
   },
   "repository": {
@@ -26,11 +26,15 @@
   "overrides": {
     "@lezer/lr": "1.4.13"
   },
+  "@parcel/resolver-default": {
+    "packageExports": true
+  },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   },
-  "browserslist":[
+  "browserslist": [
     "last 2 versions"
   ]
 }

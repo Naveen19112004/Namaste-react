@@ -1,3 +1,4 @@
+import { useRouteError } from 'react-router-dom';
 import {LOGO_URL} from '../utils/constants'
 import {useState,useEffect} from "react";
 const Header = () => {
@@ -47,8 +48,15 @@ const Header = () => {
 
 export default Header;
 
-//Usestate 
-// 1.always call hooks inside the component ,it s used to create the local varaible inside the component ,so always use inside the component 
-// 2.call the useState on the top(good practice)
-// 3. never use the useState inside the if else ->which can create the inconsistency (mentioned in the react documentation),inside the for loop as well,not inside a fn as well ,So try to keep it at the top ,which is main functional component only 
+//Route 
+//reacter router dom(popular library)which is 6 ,6.4 right now 
+//npm i react router dom
+//how to use this 
+//create the routing configuration first at the root level
+//router provider component actually ,provides thodse configurations to our app
+//using that componenet ,instaed of rendering the appLayout directly , to the root 
+//just use appRouter provider component and pass the configurations that we created ,it works as expected 
 
+//errorElement 
+// useRouteError hook ,, use is the hook , it is conventianal in react ,basically every hook is a fn , which actually has some data about that route 
+// when we console and check m we can see like this ,satus code and all ,So we can actually print and use them 

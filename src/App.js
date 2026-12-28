@@ -1,9 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import Header from './components/Header.js'
+import Header from './components/Header.js';
 import Body from './components/Body.js';
-// Restaurant data: each object supplies the props shown by RestaurantCard.
-
+import About from "./components/About.js";
+import Contact from "./components/Contact.js";
+import Error from "./components/Error.js"
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 const AppLayout = () => {
     return (
         <div className="app">
@@ -12,18 +14,24 @@ const AppLayout = () => {
         </div>
     );
 };
+//create the configuration ,which means what happens when we react to the specfic route 
+// createBrowserRouter takes the list of paths,path is nothing but an object ,which containes path ->like if my path contains slash the what happens ,define there 
 
+const appRouter=createBrowserRouter([
+    {
+        path:"/",
+        element:<AppLayout/>,
+        errorElement:<Error/>,  
+    },
+    {
+        path:"/about",
+        element:<About/>,
+    },
+    {
+        path:"/contact",
+        element:<Contact/>,
+    },
+])
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<AppLayout />);
+root.render(<RouterProvider router={appRouter} />);
 
-//creating the components and fold structure 
-//1.match the Component name and the file name always , as it is industry standard 
-//and also .js and .jsx are the same , it hardly mattters ,both are same 
-
-
-//hardcoded data we dont keep it in the components file 
-//2 types of import and 2 types of export i.e. named export and the default export 
-//in one file i can only have 1 default export only ;
-
-
-//if we want to export multiple values from the same file , we need to use the named export 
