@@ -47,3 +47,9 @@ import {Component} from "path";
 - noraml js utility fns 
 - useState();-superpowerful state variables in react 
 - useEffect();
+
+
+# routing  in web apps 
+- Client side routing (here ,this is client side (the page we created ),beacuse , we have not created any network clls while loading that page )
+- Server side routing (making the network call and about.html is coming from the server )
+
