@@ -30,13 +30,3 @@ const RestaurantCard = (props) => {
 
 export default RestaurantCard;
 
-//how to take the or fetch the data from the real api like swiggy 
-//got ot the inspect->network tab->fetch/xhr (gives the api calls which fetches the data only)
-//find out from them, what is actually sent and what are we receiving
-//got to headers for the url
-//go to the preview for the data
-//So we have so much data now,So we dont use all of that in this , So study the api and find out 
-//what data you actually want to use in this or for this particular project
-//now follow the path where that data has actually  setFilteredRestaurant(json?.data?.cards[4]?.card?.card?.gridElements?.infoWithStyle?.restaurants);
-//like this  and do optional chaining ,actually try to to map that in the preview ab=nd do this chaining 
-//So actually any api can change ,not only for swiggy for any apps or websites, it is quite noraml,So just keep updationg ,if something happens

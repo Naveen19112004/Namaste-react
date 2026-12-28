@@ -1,7 +1,19 @@
 import {LOGO_URL} from '../utils/constants'
-import {useState} from "react";
+import {useState,useEffect} from "react";
 const Header = () => {
     const [btnNameReact,setbtnNameReact]=useState("Login");
+    //if no dependency array->useEffect is called on every render of this component 
+    // useEffect(()=>{
+    //     console.log("header rendered");
+    // })
+    // //if empty dependency array->then only once ,when the component rendered for the first time 
+    // useEffect(()=>{
+    //     console.log("empty depency arrya")
+    // },[])
+    //if we put something in the depency arrya->then rendered only when the dependency changes(btnNameReact)
+    useEffect(()=>{
+        console.log("empty depency arrya")
+    },[btnNameReact]);
 
     const login = () => {
         setbtnNameReact('Logout');
@@ -43,3 +55,8 @@ const Header = () => {
 };
 
 export default Header;
+
+//UseEffect 
+//whenever the the component renders ,the useEffect is called
+//[]->depenedency array changes the  behaviour of the render
+//[]->is actually not mandatory in the useEffect ,only callback is mandatory for the useEffect 
