@@ -1,2 +1,2 @@
 export const LOGO_URL="https://cdn-icons-png.flaticon.com/512/9417/9417083.png";
-export const CLOUD_URL="";
+export const CDN_URL="https://media-assets.swiggy.com/swiggy/image/upload/";

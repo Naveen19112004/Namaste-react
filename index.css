@@ -58,16 +58,27 @@
     margin:10px;
     cursor:pointer;
 }
-.shimmer-container{
+.shimmer-container {
     display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px;
 }
 
-.shimmer{
-    height:400px;
-    width:200px;
-    height:400px;
-    background-color:grey;
+.shimmer-card {
+    width: 200px;
+    height: 300px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #eeeeee 25%, #dddddd 50%, #eeeeee 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
 
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
 }
 .filter{
     display:flex;
