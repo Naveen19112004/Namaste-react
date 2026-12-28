@@ -48,15 +48,3 @@ const Header = () => {
 
 export default Header;
 
-//Route 
-//reacter router dom(popular library)which is 6 ,6.4 right now 
-//npm i react router dom
-//how to use this 
-//create the routing configuration first at the root level
-//router provider component actually ,provides thodse configurations to our app
-//using that componenet ,instaed of rendering the appLayout directly , to the root 
-//just use appRouter provider component and pass the configurations that we created ,it works as expected 
-
-//errorElement 
-// useRouteError hook ,, use is the hook , it is conventianal in react ,basically every hook is a fn , which actually has some data about that route 
-// when we console and check m we can see like this ,satus code and all ,So we can actually print and use them 

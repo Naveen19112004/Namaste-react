@@ -5,33 +5,44 @@ import Body from './components/Body.js';
 import About from "./components/About.js";
 import Contact from "./components/Contact.js";
 import Error from "./components/Error.js"
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
+
 const AppLayout = () => {
     return (
         <div className="app">
             <Header />
-            <Body />
+            <Outlet />
         </div>
     );
 };
-//create the configuration ,which means what happens when we react to the specfic route 
-// createBrowserRouter takes the list of paths,path is nothing but an object ,which containes path ->like if my path contains slash the what happens ,define there 
 
 const appRouter=createBrowserRouter([
     {
         path:"/",
         element:<AppLayout/>,
+        children:
+        [
+            {
+                path:"/",
+                element:<Body/>,
+
+            },
+            {
+                path:"/about",
+                element:<About/>,
+            },
+            {
+                path:"/contact",
+                element:<Contact/>,
+            },
+        ],
         errorElement:<Error/>,  
-    },
-    {
-        path:"/about",
-        element:<About/>,
-    },
-    {
-        path:"/contact",
-        element:<Contact/>,
     },
 ])
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<RouterProvider router={appRouter} />);
 
+//header should always be there 
+//whatever page you go
+//we use the outlet component 
+// and pass thhem as children ,So outlet actually replace acc to the url that we write or fetch in the browser ,
