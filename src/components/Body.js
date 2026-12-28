@@ -31,7 +31,6 @@ const Body = () => {
         setFilteredRestaurant(restaurants);
     };
 
-    // While the API data is loading, show the shimmer cards.
     return ListOfRestaurant.length === 0 ? (
         <Shimmer />
     ) : (
