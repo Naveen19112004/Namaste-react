@@ -1,6 +1,6 @@
 import {useState } from "react";
 const User=(props)=>{
-    const [count]=useState(0);
+    const [count,setcount]=useState(0);
     const [count1]=useState(1);
     return (
         <div className="user-card">

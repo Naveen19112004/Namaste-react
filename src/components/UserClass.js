@@ -4,7 +4,6 @@ class UserClass extends React.Component{
         super(props);
         this.state={
            count:0,
-           count1:1,
         };
     }
     render(){
@@ -12,7 +11,11 @@ class UserClass extends React.Component{
         return (
             <div className="user-card">
                 <h1>count:{this.state.count}</h1>
-                <h1>count1:{this.state.count1}</h1>
+                <button onClick={()=>{
+                    this.setState({
+                        count:this.state.count+1,
+                    });
+                }}>Increment count </button>
                <h1>{"hi "+this.props.name}</h1>
                <h2>{this.props.location}</h2>
             </div>
@@ -21,7 +24,8 @@ class UserClass extends React.Component{
 }
 export default UserClass;
 
-//see the difference in execution of the useState (usage of the useState)
-//for the functional component ->component renders to the dom (terminlogy)
-//for the class based component->instance of the component created to the dom
-//mean the same thing ,terminology differes
+//state updation in class component
+//never update the state variables directly
+//this.state.count=this.sate.count+1; dont do this 
+//then how?
+//this.setState({count:this.state.count+1})->then rerenders ->then changing the component
