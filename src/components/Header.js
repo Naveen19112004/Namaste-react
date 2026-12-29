@@ -1,11 +1,12 @@
-import { useRouteError } from 'react-router-dom';
 import {LOGO_URL} from '../utils/constants'
 import {useState,useEffect} from "react";
 import { Link } from 'react-router-dom';
 const Header = () => {
+    // State is useful here because clicking the button changes the label on screen.
     const [btnNameReact,setbtnNameReact]=useState("Login");
+    // This effect runs once when the component appears and again when the button label changes.
     useEffect(()=>{
-        console.log("empty depency arrya")
+        console.log("Login button state changed")
     },[btnNameReact]);
 
     const login = () => {
@@ -17,6 +18,7 @@ const Header = () => {
     };
 
     const handleLoginLogout = () => {
+        // This is a simple learning example: it changes the button text, not real account access.
         if (btnNameReact === 'Login') {
             login();
         } else {
