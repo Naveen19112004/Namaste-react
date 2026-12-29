@@ -2,10 +2,17 @@ import React from "react";
 class UserClass extends React.Component{
     constructor(props){
         super(props);
+        this.state={
+           count:0,
+           count1:1,
+        };
     }
     render(){
+
         return (
             <div className="user-card">
+                <h1>count:{this.state.count}</h1>
+                <h1>count1:{this.state.count1}</h1>
                <h1>{"hi "+this.props.name}</h1>
                <h2>{this.props.location}</h2>
             </div>
@@ -14,13 +21,7 @@ class UserClass extends React.Component{
 }
 export default UserClass;
 
-//class baseed component 
-//it is a js class ,retiurns the piece of jsx ,here render keyword returns teh jsx
-//UserClass inherts the properties of the React.Component 
-//whenever the instance of the class created , constriuctor is automatically called 
-//whenever we want to props , this syntax is mandatory 
-// constructor(props){
-//         super(props);
-//     }
-//reasearch why??
-//with the this keyword , you can access those variables at anywhere of the component like above 
+//see the difference in execution of the useState (usage of the useState)
+//for the functional component ->component renders to the dom (terminlogy)
+//for the class based component->instance of the component created to the dom
+//mean the same thing ,terminology differes
