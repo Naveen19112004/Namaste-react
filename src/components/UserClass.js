@@ -5,13 +5,13 @@ class UserClass extends React.Component{
         this.state={
            count:0,
         };
-        console.log("child constructor");
+        console.log(props.name+" child constructor");
     }
     componentDidMount(){
-        console.log("child mount");
+        console.log(this.props.name+ " child mount");
     }
     render(){
-        console.log("child rendering");
+        console.log(this.props.name+ " child rendering");
         return (
             <div className="user-card">
                 <h1>count:{this.state.count}</h1>
@@ -28,21 +28,26 @@ class UserClass extends React.Component{
 }
 export default UserClass;
 
-//how the class component is mounted 
-//Showing the cycle of the application (loading the component means mounting the component)
-//how does the react class component works behind the scenes
-//For example , if the about us page is loasding or rendering , it renders the jsx line by line
-//and it has the class based componet , S it is called and it rendering 
-//firstly for the class based component ->an instance is created ->what happens when this class called or intanisated 
-//the constrictir is called (first thing)
-//then render is called (second one )(console and check , if you wnat )
-
-//Now make the About us functional component to the class based ,then understnad the lifecycle , we will undertsand the concepts much more cleareer
-//first contructor->render ->child constructor->child render-componentDidMount(child)->componentDidMount(parent)
-//above is the working mechanism
-//ComponentDidMount(which executes after the component is mounted successfully)
-//used to make the api calls 
-//why did they make the api call in ComponentDidMount as like the useEffet in the functional component
-//concept is also the asame
-//because , we render the component first ,without depending on the api response
-//we call it after the rendering the component
+//how to call the api in componentDidMount()
+//befor ethat , inteview question , what happens when we call two components in the parent component 
+//what is the execution order and why?
+//refer to the screenshot home->nameste->nameste-stuff->mounting screenshot
+//what it says is that , it has 2 phases ,i.e render phase and the commit phase by the react
+//when two childs inserted 
+//exectuion starts 
+//parent onstructor
+//parent render 
+//child constructor
+//child render 
+//when this rendering phase , it also starts the child constructor of the second child and the rendering ,which is doing by react optimisation technique
+//componentDidMount(react) actually ,batch the renders phase of these 2 childs
+//So those 2 childs ,render pahse and the commi phase happens together,this is the optimisation of the react
+//So first render phases for those and then commit phase of both
+//render phase=constructor+render
+//commit phase=DOm updates +ComponetDidMount
+//react is doing this because,commit phase(dom manuplication is the expensive task) ,and th render phase is just the virtual dom and finding the diff , which is very fast (as it isthe js object), that is why it is fast (important)
+//child2 constructor 
+//child2 remder 
+//then child1 component did mount
+//child2 componentDidmount
+//parent component did Mount
