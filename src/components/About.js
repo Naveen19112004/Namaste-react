@@ -16,10 +16,8 @@ class About extends Component{
             <div>
             <h1>this is the nameste react web series</h1>
             <h2>This is the about page </h2>
-            <User name={"naveen"} location={"Bangalore"}/>
             <UserClass name={"first"} location={"polavaram"}/>
-            <UserClass name={"second"} location={"polavaram"}/>
-        </div>
+            </div>
         );
     }
 
