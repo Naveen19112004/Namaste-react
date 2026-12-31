@@ -1,6 +1,7 @@
 import RestaurantCard from './RestaurantCard';
 import { useState, useEffect } from 'react';
 import Shimmer from './Shimmer';
+import useOnlineStatus from '../utils/useOnlineStatus';
 
 const Body = () => {
     const [ListOfRestaurant, setListOfRestaurant] = useState([]);
@@ -30,6 +31,12 @@ const Body = () => {
         setListOfRestaurant(restaurants);
         setFilteredRestaurant(restaurants);
     };
+    const onlineStatus=useOnlineStatus();
+    if(onlineStatus===false){
+        return (
+            <div>Something went wrong , there is a issue with the internet </div>
+        ) 
+    }
 
     return ListOfRestaurant.length === 0 ? (
         <Shimmer />
@@ -83,3 +90,5 @@ const Body = () => {
 
 export default Body;
 
+//creating another hook -for the online or offline sttus 
+//if online show the restaurants and if offline show , internet not connected 
