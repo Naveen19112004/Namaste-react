@@ -40,14 +40,5 @@ class UserClass extends React.Component{
 }
 export default UserClass;
 
-//how to make the api call in class based component
-//actually the flow is 
-//parent constructor 
-//parent render 
-//child constructor (eith the dummy data)
-//child render (reder with the dummy data)
-//child componentdidmount (api call)->So setstate with the new data 
-//new data ->so again re-renders ->Dom got updated 
-//Now->componentDidUpdate is called (check the screenshot again(nameste assets ))
-//Now->componetWillunmount is called , this is actually implemneted , when before,the componet is getting vanished ,that will be executed
-//this i how react works 
+//never compare your react flow(class compomponent) with the functional components like useEffect is like useDidMount()(it is )
+

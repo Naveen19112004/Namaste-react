@@ -48,6 +48,3 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<RouterProvider router={appRouter} />);
 
 
-//Class based components 
-//old way of writing the code
-//but still it is important to understand the core and react lifecyce acutally works ,we get more in depth knowledge
