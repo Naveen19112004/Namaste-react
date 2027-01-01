@@ -90,5 +90,3 @@ const Body = () => {
 
 export default Body;
 
-//creating another hook -for the online or offline sttus 
-//if online show the restaurants and if offline show , internet not connected 
