@@ -29,10 +29,11 @@ class UserClass extends React.Component{
     render(){
     
         return (
-            <div className="user-card">
-               <h1>{"NAME : "+this.state.userdata.login}</h1>
-               <h2>{"lOCATION: "+this.state.userdata.id}</h2>
-               <h4>{"contact : "+this.state.userdata.user_view_type}</h4>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+               <p className="text-sm font-semibold text-slate-500">GitHub profile</p>
+               <h2 className="mt-2 text-xl font-bold text-slate-900">{this.state.userdata.login ?? this.state.userdata.name}</h2>
+               <p className="mt-1 text-slate-600">ID: {this.state.userdata.id}</p>
+               <p className="mt-1 text-sm text-slate-500">Account type: {this.state.userdata.user_view_type}</p>
             </div>
         )
     }
