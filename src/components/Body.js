@@ -1,7 +1,9 @@
-import RestaurantCard from './RestaurantCard';
+import RestaurantCard, { withPromotedLabel } from './RestaurantCard';
 import { useState, useEffect } from 'react';
 import Shimmer from './Shimmer';
 import useOnlineStatus from '../utils/useOnlineStatus';
+
+const PromotedRestaurantCard = withPromotedLabel(RestaurantCard);
 
 const Body = () => {
     const [ListOfRestaurant, setListOfRestaurant] = useState([]);
@@ -44,7 +46,7 @@ const Body = () => {
     return ListOfRestaurant.length === 0 ? (
         <Shimmer />
     ) : (
-        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10"> 
             <div className="mb-7 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-600">Good food, nearby</p>
@@ -92,12 +94,22 @@ const Body = () => {
                 </div>
             ) : (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {FilteredRestaurant.map((restaurant) => (
-                    <RestaurantCard
-                        key={restaurant.info.id}
-                        resData={{ data: restaurant.info }}
-                    />
-                ))}
+                {FilteredRestaurant.map((restaurant) => {
+                    const cardProps = { data: restaurant.info };
+                    const isPromoted = restaurant.info?.promoted ?? restaurant.promoted;
+
+                    return isPromoted ? (
+                        <PromotedRestaurantCard
+                            key={restaurant.info.id}
+                            resData={cardProps}
+                        />
+                    ) : (
+                        <RestaurantCard
+                            key={restaurant.info.id}
+                            resData={cardProps}
+                        />
+                    );
+                })}
             </div>
             )}
         </main>

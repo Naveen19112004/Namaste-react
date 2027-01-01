@@ -38,3 +38,22 @@ const RestaurantCard = (props) => {
 };
 
 export default RestaurantCard;
+
+
+//HOC
+//input -restaurant card ==>restaurantCard PRomoted
+//hOF are pure fns ,it will not modify the original fn
+
+
+export const withPromotedLabel=(RestaurantCard)=>{
+    return (props)=>{
+        return (
+            <div className="relative">
+                <span className="absolute left-3 top-3 z-[1] rounded-full bg-slate-900/85 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow">
+                    Promoted
+                </span>
+                <RestaurantCard {...props}/>
+            </div>
+        )
+    }
+}
