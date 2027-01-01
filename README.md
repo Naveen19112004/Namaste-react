@@ -19,21 +19,6 @@
 
 # NAmeste Food
 
-// Header
-// -logo
-// -Nav Items
-
-// Body
-// -Search Bar
-// -RestaurantContainer
-//  -Restaurant Card
-
-// Footer
-// -Copyright
-// -Links
-// -Addresses
-// -Contact
-
 # 2 types of import and the export 
 -default export import
 export default component;
